@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What each option Greek means and what it does to your option's price. Prints as a one-page poster.">
-<title>Greeks Cheatsheet v1.2.3</title>
+<title>Greeks Cheatsheet v1.3</title>
 <style>
 /* One color per Greek, always next to its name. Red, amber and green are only for PASS / WARN / FAIL;
    P/L amounts carry a + or − sign in plain ink. */
@@ -233,7 +233,8 @@ svg.chart { width: 100%; height: auto; max-height: 240px; display: block; margin
 
 .rule .inputs { margin: 8px 0; max-width: 220px; }
 .kv td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.kv td { font-size: 0.86rem; }
+.kv td { font-size: 0.86rem; padding-top: 6px; padding-bottom: 6px; line-height: 1.5; }
+.explain { font-size: 0.86rem; margin: 8px 0; }
 .thresholds, .note { color: var(--muted); font-size: 0.8rem; }
 .meaning { font-weight: 600; margin-top: 8px; }
 .example .kv td:first-child { white-space: nowrap; }
@@ -324,7 +325,7 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
   .focus { display: contents; }
   input[type="number"] { -moz-appearance: textfield !important; appearance: textfield !important; }
   input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; display: none; margin: 0; }
-  .viewseg, .hint, .edit-note, .sr-only, .payoff, .tabs, .iconbtn, #reset, .disclose, input[type="range"], .edit-toggle, .range-notes, #demo-caption, .pane-check, .yours { display: none !important; }
+  .viewseg, .hint, .edit-note, .sr-only, .payoff, .tabs, .iconbtn, #reset, #reset-option, .disclose, input[type="range"], .edit-toggle, .range-notes, #demo-caption, .pane-check, .yours { display: none !important; }
   .pane { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; break-inside: avoid; }
   #card-delta { grid-area: delta; } #card-gamma { grid-area: gamma; } #card-theta { grid-area: theta; }
   #card-vega { grid-area: vega; } #card-rho { grid-area: rho; } #checks-print { grid-area: checks; } .rule { display: none !important; }
@@ -361,7 +362,7 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
   .field { padding: 2px 6px; }
   .setup { gap: 4px; }
   .premium { margin-top: 4px; }
-  th, td { padding-top: 1px; padding-bottom: 1px; }
+  th, td, .kv td { padding-top: 1.5px; padding-bottom: 1.5px; line-height: 1.4; }
   .total { display: block; }
   .warnings { margin: 4px 0 0; padding: 2px 6px; font-size: 0.75rem; }
   .warnings li { display: inline; }
@@ -388,7 +389,7 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
 </style>
 </head>
 <body>
-<!-- Greeks Cheatsheet v1.2.3 (2026-12-30). Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<!-- Greeks Cheatsheet v1.3 (2026-12-30). Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0 -->
 <div class="app" id="app">
   <header>
     <div class="brand"><h1>Greeks Cheatsheet</h1><p>Greeks, explained: move the stock, the clock or volatility, and see what each Greek does to you.</p></div>
@@ -399,7 +400,7 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
       <label><input type="radio" name="position" id="pos-long-put" data-side="1" data-kind="put"><span>Buy put</span></label>
     </div>
     <div class="spacer"></div>
-    <span class="handle">@TheSpreadShed · v1.2.3</span>
+    <span class="handle">@TheSpreadShed · v1.3</span>
     <div class="seg viewseg" role="radiogroup" aria-label="View">
       <label><input type="radio" name="view" id="view-friendly" value="friendly" autocomplete="off" checked><span>Friendly</span></label>
       <label><input type="radio" name="view" id="view-poster" value="poster" autocomplete="off"><span>Poster</span></label>
@@ -409,13 +410,13 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
 
   <div class="ctrl">
     <section class="card setupcard" id="option" aria-label="The option">
-      <p class="label">The option</p>
+      <div class="row"><p class="label">The option</p><button type="button" class="linkbtn" id="reset-option" aria-label="Reset the option">Reset</button></div>
       <div class="setup"><label class="field"><span>Stock price ($)</span><input type="number" data-key="stock" min="1" max="1000" step="0.01" aria-label="Stock price ($)"></label><label class="field only-market"><span>Strike ($)</span><input type="number" data-key="strike" min="1" max="1000" step="0.01" aria-label="Strike ($)"></label><label class="field only-market"><span>Days to expiry</span><input type="number" data-key="days" min="1" max="730" step="1" aria-label="Days to expiry"></label><label class="field only-market"><span>IV (%)</span><input type="number" data-key="iv" min="1" max="200" step="0.5" aria-label="IV (%)"></label></div>
       <div class="premium only-market"><span id="premium-label">Premium you collect</span><b class="num" id="premium"></b></div>
       <p class="hint only-greeks">Edit greeks is on: enter the Greeks of one long option, per share, as your broker quotes them. Short or Long only flips your P/L. The stock price is still used for GR1 and GR2.</p>
     </section>
     <section class="card whatif" id="whatif" aria-label="What if">
-      <div class="row"><p class="label">What if…</p><button type="button" class="linkbtn" id="reset">Reset</button></div>
+      <div class="row"><p class="label">What if…</p><button type="button" class="linkbtn" id="reset" aria-label="Reset the what-if">Reset</button></div>
       <label class="slider"><span class="name">Stock moves ($)</span><input type="range" data-key="dS" min="-10" max="10" step="0.01" aria-label="Stock moves ($)"><input type="number" data-key="dS" min="-10" max="10" step="0.01" aria-label="Stock moves ($) value"></label><label class="slider"><span class="name">Days pass</span><input type="range" data-key="dt" min="0" max="30" step="1" aria-label="Days pass"><input type="number" data-key="dt" min="0" max="30" step="1" aria-label="Days pass value"></label><label class="slider"><span class="name">IV changes (pts)</span><input type="range" data-key="dIV" min="-10" max="10" step="0.5" aria-label="IV changes (pts)"><input type="number" data-key="dIV" min="-10" max="10" step="0.5" aria-label="IV changes (pts) value"></label>
       <button type="button" class="disclose" id="rates-toggle" aria-expanded="false" aria-controls="rates">Rates</button>
       <div class="rates" id="rates"><label class="slider"><span class="name">Rates change (pts)</span><input type="range" data-key="dr" min="-2" max="2" step="0.25" aria-label="Rates change (pts)"><input type="number" data-key="dr" min="-2" max="2" step="0.25" aria-label="Rates change (pts) value"></label><label class="field only-market"><span>Rate (%)</span><input type="number" data-key="rate" min="0" max="10" step="0.25" aria-label="Rate (%)"></label></div>
@@ -561,13 +562,15 @@ Put:  ρ = −K·T·e^(−rT)·N(−d2)
       <div class="fhead"><div class="glyph">GR1</div><div><h2>Theta vs gamma</h2><span class="tag" id="gr1-label"></span></div><span class="verdict" id="gr1-verdict"></span></div>
       <p class="oneliner" id="gr1-intro"></p>
       <div class="inputs"><label class="field"><span>Expected volatility (%)</span><input type="number" id="gr1-vol" data-key="vol" min="0.5" max="500" step="0.5" aria-label="Expected volatility (%)"></label></div>
+      <p class="explain" id="gr1-vol-help">How much you expect the stock to really move until expiry: its realized volatility. Its recent historical volatility is the usual starting point. This is not the option's IV, which is the volatility the option is priced for.</p>
       <table class="kv">
         <tr class="only-market"><td>Theta without interest, Θ + r·(S·Δ − P) / 365</td><td id="gr1-theta"></td></tr>
-        <tr><td>Break-even daily move: gamma's P/L = one day's theta, √(2·|Θ| / Γ)</td><td id="gr1-be"></td></tr>
-        <tr><td>Expected daily move (stock × volatility / √365)</td><td id="gr1-move"></td></tr>
+        <tr><td>Break-even daily move, √(2·|Θ| / Γ)</td><td id="gr1-be"></td></tr>
+        <tr><td>Expected daily move, stock × volatility / √365</td><td id="gr1-move"></td></tr>
         <tr><td id="gr1-ratio-label">Ratio</td><td id="gr1-ratio"></td></tr>
       </table>
-      <p class="thresholds">PASS ≥ 1.00x · WARN 0.75x to 1.00x · FAIL below 0.75x. Expected volatility is your view, for example the stock's historical volatility. With the option's own IV, a fairly priced option scores about 1.00x<span class="only-greeks"> if it is short-dated and rates are low (theta also holds interest: a fair put leans toward the buyer, a call toward the seller)</span>: a lower volatility favors sellers, a higher one buyers.</p>
+      <p class="thresholds">PASS ≥ 1.00x · WARN 0.75x to 1.00x · FAIL below 0.75x. With the option's own IV, a fairly priced option scores about 1.00x<span class="only-greeks"> if it is short-dated and rates are low (theta also holds interest: a fair put leans toward the buyer, a call toward the seller)</span>: a lower volatility favors sellers, a higher one buyers.</p>
+      <p class="explain" id="gr1-explain"></p>
       <p class="meaning" id="gr1-meaning"></p>
       <p class="note" id="gr1-caveat" hidden></p>
     </section>
@@ -620,21 +623,21 @@ Put:  ρ = −K·T·e^(−rT)·N(−d2)
   </section>
 
   <section class="card example print-only" id="example">
-    <h2>Worked example</h2>
-    <p>Short one 30-day $105 call. Stock $100, IV 30%, rate 4%, no dividends. Premium $1.662 a share, $166.20 a contract. The page starts here.</p>
+    <h2>Your example</h2>
+    <p id="ex-intro"></p>
     <table class="kv">
-      <tr data-greek="delta"><td>Δ 0.3135</td><td>Stock up $1: the call gains $31.35, which you lose as the seller.</td></tr>
-      <tr data-greek="gamma"><td>Γ 0.0412</td><td>Stock up $1: delta rises by 0.04.</td></tr>
-      <tr data-greek="theta"><td>Θ&nbsp;−0.0541</td><td>One day passes: the call loses $5.41, which you keep.</td></tr>
-      <tr data-greek="vega"><td>V 0.1016</td><td>IV up 1 point: the call gains $10.16.</td></tr>
-      <tr data-greek="rho"><td>ρ 0.0244</td><td>Rates up 1 point: the call gains $2.44.</td></tr>
+      <tr data-greek="delta"><td id="ex-v-delta"></td><td id="ex-delta"></td></tr>
+      <tr data-greek="gamma"><td id="ex-v-gamma"></td><td id="ex-gamma"></td></tr>
+      <tr data-greek="theta"><td id="ex-v-theta"></td><td id="ex-theta"></td></tr>
+      <tr data-greek="vega"><td id="ex-v-vega"></td><td id="ex-vega"></td></tr>
+      <tr data-greek="rho"><td id="ex-v-rho"></td><td id="ex-rho"></td></tr>
     </table>
-    <p>GR1: 1.03x PASS from the broker's theta; 1.00x once interest is taken out. GR2: delta 0.38 after a $1.57 rise, WARN. GR3: IV +5 costs $0.508, 30.6% of the premium, PASS. GR4: stock +$1 and a day later the exact change is +$0.2764 against the Greeks' +$0.2800, 1.3%, PASS.</p>
+    <p id="ex-checks"></p>
     <p class="note">Second-order Greeks, not covered here: vanna (delta vs IV), charm (delta vs time), vomma (vega vs IV).</p>
   </section>
 
   <footer>
-    <span>Greeks Cheatsheet v1.2.3 · 2026-12-30 · Black-Scholes, no dividends</span>
+    <span>Greeks Cheatsheet v1.3 · 2026-12-30 · Black-Scholes, no dividends</span>
     <span>Educational tool, not financial advice. Always confirm numbers with your broker.</span>
     <span>Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0</span>
   </footer>
@@ -736,6 +739,8 @@ button { font: inherit; padding: 3px 10px; border: 1px solid var(--line); border
 .example .kv td:first-child { white-space: nowrap; }
 
 .rule .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0; font-size: 0.85rem; }
+.kv td { padding-top: 5px; padding-bottom: 5px; line-height: 1.5; }
+.explain { font-size: 0.85rem; margin: 6px 0; }
 .kv td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .example .kv td:last-child { text-align: left; white-space: normal; }
 .thresholds, .note { color: var(--muted); font-size: 0.8rem; }
@@ -765,7 +770,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .grid { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
   .dial { grid-column: span 2; }
   .rules { gap: 6px; }
-  th, td { padding-top: 1px; padding-bottom: 1px; }
+  th, td, .kv td { padding-top: 1px; padding-bottom: 1px; line-height: 1.4; }
   .rule .inputs input[type="number"] { display: inline; width: 6em; }
   .try { display: none; } /* the Dial table shows every value */
   .modes label:has(input:not(:checked)) { display: none; }
@@ -774,7 +779,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .market { margin: 3px 0; }
   .box { break-inside: avoid; padding: 6px 8px; }
   .band { padding: 6px 12px; }
-  input[type="range"], button, #demo-caption, .range-notes, .viewswitch { display: none !important; }
+  .explain, input[type="range"], button, #demo-caption, .range-notes, .viewswitch { display: none !important; }
   .slider { grid-template-columns: 9.5em 1fr; }
   input[type="number"] { border: none; padding: 0; font-weight: 700; -moz-appearance: textfield; }
   input[type="number"]::-webkit-inner-spin-button { display: none; }
@@ -809,7 +814,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
     <h1>Greeks Cheatsheet</h1>
     <p class="sub">What each Greek measures, and what it does to your option's price. Move a slider and watch the numbers change.</p>
   </div>
-  <div class="brand">@TheSpreadShed<span>v1.2.3</span>
+  <div class="brand">@TheSpreadShed<span>v1.3</span>
     <div class="viewswitch" role="radiogroup" aria-label="View"><label><input type="radio" name="view" id="pview-friendly" value="friendly">Friendly</label><label><input type="radio" name="view" id="pview-poster" value="poster" checked>Poster</label></div>
   </div>
 </header>
@@ -829,7 +834,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
       <span>Your position:</span>
       <label><input type="radio" name="side" id="side-short" value="-1" checked> Short (you sold it)</label>
       <label><input type="radio" name="side" id="side-long" value="1"> Long (you bought it)</label>
-      <button type="button" id="reset">Reset to the sample</button>
+      <button type="button" id="reset-option">Reset option</button>
+      <button type="button" id="reset">Reset what-if</button>
     </div>
     <div class="market only-market"><label class="field"><span>Stock ($)</span><input type="range" data-key="stock" min="1" max="1000" step="0.01" aria-label="Stock ($)"><input type="number" data-key="stock" min="1" max="1000" step="0.01" aria-label="Stock ($) value"></label><label class="field"><span>Strike ($)</span><input type="range" data-key="strike" min="1" max="1000" step="0.01" aria-label="Strike ($)"><input type="number" data-key="strike" min="1" max="1000" step="0.01" aria-label="Strike ($) value"></label><label class="field"><span>Days to expiry</span><input type="range" data-key="days" min="1" max="730" step="1" aria-label="Days to expiry"><input type="number" data-key="days" min="1" max="730" step="1" aria-label="Days to expiry value"></label><label class="field"><span>IV (%)</span><input type="range" data-key="iv" min="1" max="200" step="0.5" aria-label="IV (%)"><input type="number" data-key="iv" min="1" max="200" step="0.5" aria-label="IV (%) value"></label><label class="field"><span>Rate (%)</span><input type="range" data-key="rate" min="0" max="10" step="0.25" aria-label="Rate (%)"><input type="number" data-key="rate" min="0" max="10" step="0.25" aria-label="Rate (%) value"></label><div class="field"><span>Premium / share</span><output id="premium"></output></div></div>
     <ul class="warnings" id="warnings" hidden></ul>
@@ -857,14 +863,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
       <label>Stock price ($) <input type="number" id="gr1-stock" data-key="stock" min="0.01" step="0.01"></label>
       <label>Expected volatility (%) <input type="number" id="gr1-vol" data-key="vol" min="0.5" max="500" step="0.5"></label>
     </div>
+      <p class="explain" id="gr1-vol-help">How much you expect the stock to really move until expiry: its realized volatility. Its recent historical volatility is the usual starting point. This is not the option's IV, which is the volatility the option is priced for.</p>
     <table class="kv">
       <tr class="only-market"><td>Theta without interest, Θ + r·(S·Δ − P) / 365</td><td id="gr1-theta"></td></tr>
-      <tr><td>Break-even daily move: gamma's P/L = one day's theta, √(2·|Θ| / Γ)</td><td id="gr1-be"></td></tr>
-      <tr><td>Expected daily move (stock × volatility / √365)</td><td id="gr1-move"></td></tr>
+      <tr><td>Break-even daily move, √(2·|Θ| / Γ)</td><td id="gr1-be"></td></tr>
+      <tr><td>Expected daily move, stock × volatility / √365</td><td id="gr1-move"></td></tr>
       <tr><td id="gr1-ratio-label">Ratio</td><td id="gr1-ratio"></td></tr>
     </table>
-    <p class="thresholds">PASS ≥ 1.00x · WARN 0.75x to 1.00x · FAIL below 0.75x. Expected volatility is your view, for example the stock's historical volatility. With the option's own IV, a fairly priced option scores about 1.00x<span class="only-greeks"> if it is short-dated and rates are low (theta also holds interest: a fair put leans toward the buyer, a call toward the seller)</span>: a lower volatility favors sellers, a higher one buyers.</p>
-    <p class="meaning" id="gr1-meaning"></p>
+    <p class="thresholds">PASS ≥ 1.00x · WARN 0.75x to 1.00x · FAIL below 0.75x. With the option's own IV, a fairly priced option scores about 1.00x<span class="only-greeks"> if it is short-dated and rates are low (theta also holds interest: a fair put leans toward the buyer, a call toward the seller)</span>: a lower volatility favors sellers, a higher one buyers.</p>
+    <p class="explain" id="gr1-explain"></p>
+      <p class="meaning" id="gr1-meaning"></p>
     <p class="note" id="gr1-caveat" hidden></p>
   </section>
 
@@ -970,22 +978,22 @@ Put:  ρ = −K·T·e^(−rT)·N(−d2)
   </section>
 
   <section class="box example">
-    <h2>Worked example</h2>
-    <p>Short one 30-day $105 call. Stock $100, IV 30%, rate 4%, no dividends. Premium $1.662 a share, $166.20 a contract. The sliders start here.</p>
+    <h2>Your example</h2>
+    <p id="ex-intro"></p>
     <table class="kv">
-      <tr data-greek="delta"><td>Δ 0.3135</td><td>Stock up $1: the call gains $31.35, which you lose as the seller.</td></tr>
-      <tr data-greek="gamma"><td>Γ 0.0412</td><td>Stock up $1: delta rises by 0.04.</td></tr>
-      <tr data-greek="theta"><td>Θ&nbsp;−0.0541</td><td>One day passes: the call loses $5.41, which you keep.</td></tr>
-      <tr data-greek="vega"><td>V 0.1016</td><td>IV up 1 point: the call gains $10.16.</td></tr>
-      <tr data-greek="rho"><td>ρ 0.0244</td><td>Rates up 1 point: the call gains $2.44.</td></tr>
+      <tr data-greek="delta"><td id="ex-v-delta"></td><td id="ex-delta"></td></tr>
+      <tr data-greek="gamma"><td id="ex-v-gamma"></td><td id="ex-gamma"></td></tr>
+      <tr data-greek="theta"><td id="ex-v-theta"></td><td id="ex-theta"></td></tr>
+      <tr data-greek="vega"><td id="ex-v-vega"></td><td id="ex-vega"></td></tr>
+      <tr data-greek="rho"><td id="ex-v-rho"></td><td id="ex-rho"></td></tr>
     </table>
-    <p>GR1: 1.03x PASS from the broker's theta; 1.00x once interest is taken out (Market mode). GR2: delta 0.38 after a $1.57 rise, WARN.</p>
+    <p id="ex-checks"></p>
     <p class="note">Second-order Greeks, not covered here: vanna (delta vs IV), charm (delta vs time), vomma (vega vs IV).</p>
   </section>
 </main>
 
 <footer>
-  <span>Greeks Cheatsheet v1.2.3 · 2026-12-30</span>
+  <span>Greeks Cheatsheet v1.3 · 2026-12-30</span>
   <span>Educational tool, not financial advice. Always confirm numbers with your broker.</span>
   <span>Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0</span>
 </footer>
@@ -1400,6 +1408,61 @@ function syncDaysPassedMax(root, s) {
 
 // The GR3 and GR4 boxes, in either view: $ looks up an element by id in that view, s is its state.
 const verdictBadge = (el, verdict) => { el.textContent = verdict; el.className = "verdict " + (verdict === "—" ? "NONE" : verdict); };
+// The two resets (both views): the what-if back to "nothing changed", or the option back to the sample.
+// Neither touches the other's inputs, the position or GR1's expected volatility.
+function resetWhatIf(s) {
+  Object.assign(s, { dS: 0, dt: 0, dIV: 0, dr: 0 });
+}
+function resetOption(s) {
+  for (const k of s.mode === "market" ? ["stock", "strike", "days", "iv", "rate"] : ["stock", ...GREEKS]) s[k] = SAMPLE[k];
+  clampDaysPassed(s); // days passed can't stay beyond the sample's expiry
+}
+
+// GR1 in plain words, with the user's numbers
+function fillGr1Explain($, s) {
+  const g = gr1(s), sell = s.side < 0;
+  $("gr1-explain").textContent = !Number.isFinite(g.breakEven) ? "" :
+    `Break-even daily move: if the stock moves ${money(g.breakEven)} in a day, up or down, ` +
+    (sell ? `gamma costs you as much as one day of theta${s.mode === "market" ? " (without interest)" : ""} pays you. On calmer days you keep some of the theta; on wilder days you lose more than it pays. `
+      : `gamma earns you as much as one day of theta${s.mode === "market" ? " (without interest)" : ""} costs you. On wilder days you come out ahead; on calmer days theta costs you more. `) +
+    `At ${plain(s.vol, 2)}% volatility, a typical daily move is about ${money(g.move)}.`;
+}
+
+// "Your example": the option on the page in words (the poster view and both printouts)
+function fillExample($, s) {
+  const kind = s.kind === "put" ? "put" : "call", market = s.mode === "market";
+  const ok = !impossible(s) && GREEKS.every((g) => Number.isFinite(s[g])) && (!market || Number.isFinite(s.premium));
+  const symbols = { delta: "Δ", gamma: "Γ", theta: "Θ", vega: "V", rho: "ρ" };
+  for (const g of GREEKS) $("ex-v-" + g).textContent = `${symbols[g]}\u00a0${ok ? num(s[g], 4) : "—"}`;
+  if (!ok) {
+    $("ex-intro").textContent = "No example: fix the inputs the warning above names.";
+    for (const g of GREEKS) $("ex-" + g).textContent = "—";
+    $("ex-checks").textContent = "";
+    return;
+  }
+  const price = (x) => shownAs(x, Number.isInteger(x) ? 0 : 2, 2, false, "$");
+  $("ex-intro").textContent = `${s.side < 0 ? "Short" : "Long"} one ` + (market
+    ? `${plain(s.days, 4)}-day ${price(s.strike)} ${kind}. Stock ${price(s.stock)}, IV ${plain(s.iv, 4)}%, rate ${plain(s.rate, 4)}%, no dividends. ` +
+      `Premium ${money(s.premium, 4)} a share, ${money(s.premium * 100)} a contract.`
+    : `${kind} with the Greeks you typed. Stock ${price(s.stock)}.`);
+  const change = (value) => {
+    const c = Math.round(value * 10000) / 100; // dollars a contract, as shown
+    if (c === 0) return `the ${kind} barely changes.`;
+    return `the ${kind} ${c > 0 ? "gains" : "loses"} ${money(Math.abs(c))}, so you ${c * s.side > 0 ? "gain" : "lose"} ${money(Math.abs(c))}.`;
+  };
+  $("ex-delta").textContent = `Stock up $1: ${change(s.delta)}`;
+  $("ex-gamma").textContent = `Stock up $1: delta goes from ${num(s.delta, 2)} to about ${num(s.delta + s.gamma, 2)}.`;
+  $("ex-theta").textContent = `One day passes: ${change(s.theta)}`;
+  $("ex-vega").textContent = `IV up 1 point: ${change(s.vega)}`;
+  $("ex-rho").textContent = `Rates up 1 point: ${change(s.rho)}`;
+  const g1 = gr1(s), g2 = gr2(s), g3 = gr3(s), g4 = gr4(s), list = [];
+  if (g1.verdict !== "—") list.push(`GR1: ${g1.shown.toFixed(2)}x, ${g1.verdict}.`);
+  if (g2.verdict !== "—") list.push(`GR2: delta ${num(g2.after, 2)} after a ${money(g2.move)} ${g2.dir < 0 ? "drop" : "rise"}, ${g2.verdict}.`);
+  if (g3.verdict !== "—") list.push(`GR3: IV ${g3.dir > 0 ? "+" : "−"}5 costs ${money(g3.loss, 3)} a share, ${g3.shown.toFixed(1)}% of the premium, ${g3.verdict}.`);
+  if (g4.verdict !== "—") list.push(`GR4: ${g4.tiny ? gr4Text(g4) : `gap ${gr4Text(g4)} of the exact change`}, ${g4.verdict}.`);
+  $("ex-checks").textContent = list.join(" ");
+}
+
 // Why GR3 or GR4 has no verdict
 function noVerdict(s, greeksMode) {
   if (s.mode !== "market") return greeksMode;
@@ -1626,6 +1689,8 @@ function render() {
   $("res").classList.toggle("expired", market && state.days > 0 && state.dt >= state.days);
 
   const kind = state.kind === "put" ? "put" : "call";
+  fillExample($, state);
+  fillGr1Explain($, state);
   $("summary").textContent = summaryText(state, r);
 
   // The sign tables mark your row (long or short, call or put)
@@ -1846,6 +1911,7 @@ function onInput(event) {
   sayResult();
 }
 
+// Everything back to the sample (demo mode)
 function reset() {
   Object.assign(state, SAMPLE, { mode: state.mode });
   update(null);
@@ -1897,7 +1963,8 @@ function init() {
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
   });
-  $("reset").addEventListener("click", () => { reset(); sayResult(); });
+  $("reset").addEventListener("click", () => { resetWhatIf(state); update(null); sayResult(); });
+  $("reset-option").addEventListener("click", () => { resetOption(state); update(null); sayResult(); });
   document.querySelector(".tabs").addEventListener("keydown", onTabKey);
   document.addEventListener("mouseover", (e) => highlightFrom(e.target));
   document.addEventListener("focusin", (e) => highlightFrom(e.target));
@@ -2165,6 +2232,8 @@ function posterView(root, page) {
     $("pl-exact").textContent = signedMoney(x.pl);
 
     const kind = state.kind === "put" ? "put" : "call";
+    fillExample($, state);
+    fillGr1Explain($, state);
     $("summary").textContent = summaryText(state, r); // v1.2: shared with the Friendly view
 
     // The sign tables mark your row (long or short, call or put)
@@ -2254,11 +2323,6 @@ function posterView(root, page) {
     update(el);
   }
 
-  function reset() {
-    Object.assign(state, SAMPLE, { mode: state.mode });
-    update(null);
-  }
-
   // Market → Greeks carries the computed Greeks over (rounded as shown); Greeks → Market recomputes them
   function setMode(mode) {
     if (mode === state.mode) return;
@@ -2294,7 +2358,8 @@ function posterView(root, page) {
     for (const el of root.querySelectorAll('input[name="mode"]')) {
       el.addEventListener("change", () => setMode(el.value));
     }
-    $("reset").addEventListener("click", reset);
+    $("reset").addEventListener("click", () => { resetWhatIf(state); update(null); });
+    $("reset-option").addEventListener("click", () => { resetOption(state); update(null); });
     root.addEventListener("mouseover", (e) => highlightFrom(e.target));
     root.addEventListener("focusin", (e) => highlightFrom(e.target));
     root.addEventListener("focusout", () => delete page.dataset.hl);
