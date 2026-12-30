@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="What each option Greek means and what it does to your option's price. Prints as a one-page poster.">
-<title>Greeks Cheatsheet v1.2.2</title>
+<title>Greeks Cheatsheet v1.2.3</title>
 <style>
 /* One color per Greek, always next to its name. Red, amber and green are only for PASS / WARN / FAIL;
    P/L amounts carry a + or − sign in plain ink. */
@@ -175,6 +175,10 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent-soft); outli
 .chk-val { grid-area: val; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
 .chk .verdict { padding: 1px 6px; font-size: 0.7rem; }
 .chk .verdict { grid-area: badge; }
+/* four boxes side by side in a narrow P/L panel: the verdict gets its own line */
+@media screen and (min-width: 721px) { @container (max-width: 420px) {
+  .chk { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "val" "badge"; justify-items: start; }
+} }
 .verdict { padding: 1px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .verdict.PASS { background: var(--pass-bg); color: var(--pass); }
 .verdict.WARN { background: var(--warn-bg); color: var(--warn); }
@@ -384,7 +388,7 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
 </style>
 </head>
 <body>
-<!-- Greeks Cheatsheet v1.2.2 (2026-12-30). Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<!-- Greeks Cheatsheet v1.2.3 (2026-12-30). Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0 -->
 <div class="app" id="app">
   <header>
     <div class="brand"><h1>Greeks Cheatsheet</h1><p>Greeks, explained: move the stock, the clock or volatility, and see what each Greek does to you.</p></div>
@@ -395,7 +399,7 @@ body.demo .demo-active { outline: 3px solid var(--c, var(--accent)); outline-off
       <label><input type="radio" name="position" id="pos-long-put" data-side="1" data-kind="put"><span>Buy put</span></label>
     </div>
     <div class="spacer"></div>
-    <span class="handle">@TheSpreadShed · v1.2.2</span>
+    <span class="handle">@TheSpreadShed · v1.2.3</span>
     <div class="seg viewseg" role="radiogroup" aria-label="View">
       <label><input type="radio" name="view" id="view-friendly" value="friendly" autocomplete="off" checked><span>Friendly</span></label>
       <label><input type="radio" name="view" id="view-poster" value="poster" autocomplete="off"><span>Poster</span></label>
@@ -601,7 +605,7 @@ Put:  ρ = −K·T·e^(−rT)·N(−d2)
         <tr><td>Gap</td><td id="gr4-gap"></td></tr>
         <tr><td>Gap ÷ exact change</td><td id="gr4-ratio"></td></tr>
       </table>
-      <p class="thresholds">Gap ÷ exact change: PASS ≤ 5% · WARN ≤ 10% · FAIL above 10%. A gap under $0.01 a share passes. Needs Market mode.</p>
+      <p class="thresholds">Gap ÷ exact change: PASS ≤ 5% · WARN ≤ 10% · FAIL above 10%. A gap under $0.01 a share passes. Not checked at expiration. Needs Market mode.</p>
       <p class="meaning" id="gr4-meaning"></p>
     </section>
   </section>
@@ -630,7 +634,7 @@ Put:  ρ = −K·T·e^(−rT)·N(−d2)
   </section>
 
   <footer>
-    <span>Greeks Cheatsheet v1.2.2 · 2026-12-30 · Black-Scholes, no dividends</span>
+    <span>Greeks Cheatsheet v1.2.3 · 2026-12-30 · Black-Scholes, no dividends</span>
     <span>Educational tool, not financial advice. Always confirm numbers with your broker.</span>
     <span>Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0</span>
   </footer>
@@ -805,7 +809,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
     <h1>Greeks Cheatsheet</h1>
     <p class="sub">What each Greek measures, and what it does to your option's price. Move a slider and watch the numbers change.</p>
   </div>
-  <div class="brand">@TheSpreadShed<span>v1.2.2</span>
+  <div class="brand">@TheSpreadShed<span>v1.2.3</span>
     <div class="viewswitch" role="radiogroup" aria-label="View"><label><input type="radio" name="view" id="pview-friendly" value="friendly">Friendly</label><label><input type="radio" name="view" id="pview-poster" value="poster" checked>Poster</label></div>
   </div>
 </header>
@@ -898,7 +902,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
       <tr><td>Gap</td><td id="gr4-gap"></td></tr>
       <tr><td>Gap ÷ exact change</td><td id="gr4-ratio"></td></tr>
     </table>
-    <p class="thresholds">Gap ÷ exact change: PASS ≤ 5% · WARN ≤ 10% · FAIL above 10%. A gap under $0.01 a share passes. Needs Market mode.</p>
+    <p class="thresholds">Gap ÷ exact change: PASS ≤ 5% · WARN ≤ 10% · FAIL above 10%. A gap under $0.01 a share passes. Not checked at expiration. Needs Market mode.</p>
     <p class="meaning" id="gr4-meaning"></p>
   </section>
 
@@ -981,7 +985,7 @@ Put:  ρ = −K·T·e^(−rT)·N(−d2)
 </main>
 
 <footer>
-  <span>Greeks Cheatsheet v1.2.2 · 2026-12-30</span>
+  <span>Greeks Cheatsheet v1.2.3 · 2026-12-30</span>
   <span>Educational tool, not financial advice. Always confirm numbers with your broker.</span>
   <span>Required Notice: Copyright 2026 thespreadshed (https://github.com/thespreadshed). Free for noncommercial use under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0</span>
 </footer>
@@ -1100,7 +1104,7 @@ function contribution(greek, s) {
 // Inputs no option can have (a Greek out of its possible range, time running backwards, IV at or below 0 after the
 // what-if). The estimate would be meaningless, so every result is NaN and the page shows "—" next to the warning.
 function impossible(s) {
-  return Math.abs(s.delta) > 1 || s.gamma < 0 || s.vega < 0 || s.dt < 0 || (s.mode === "market" && !(s.iv + s.dIV > 0));
+  return Math.abs(s.delta) > 1 || s.gamma < 0 || s.vega < 0 || s.dt < 0 || !(s.stock + s.dS > 0) || (s.mode === "market" && !(s.iv + s.dIV > 0));
 }
 
 function compute(s) {
@@ -1201,17 +1205,26 @@ function gr3(s) {
 }
 
 // GR4: how far the Greeks' estimate is from the exact reprice, as a share of the exact change.
-// Market mode only. A gap under $0.01 a share passes, so a near-zero exact change can't blow the ratio up.
+// Market mode only. A gap under $0.01 a share passes, so a near-zero exact change can't blow the ratio up;
+// `tiny` marks a pass the ratio alone wouldn't give. At or past expiry there is no shortcut to check: `expired`.
 function gr4(s) {
   const x = exact(s);
   const est = compute(s).total;
   const none = { verdict: "—", estimate: est, exact: x.change, gap: NaN, ratio: NaN, shown: NaN };
   if (!Number.isFinite(x.change) || !Number.isFinite(est)) return none;
   const gap = Math.abs(est - x.change);
+  if (s.dt >= s.days) return { ...none, gap, expired: true };
   const ratio = x.change !== 0 ? (gap / Math.abs(x.change)) * 100 : gap === 0 ? 0 : Infinity;
   const shown = Math.round(ratio * 10) / 10;
   const verdict = gap < GR4_TINY || shown <= GR4_PASS ? "PASS" : shown <= GR4_WARN ? "WARN" : "FAIL";
-  return { ...none, verdict, gap, ratio, shown };
+  return { ...none, verdict, gap, ratio, shown, tiny: gap < GR4_TINY && shown > GR4_PASS };
+}
+
+// GR4's result as text: never a percentage that contradicts the verdict
+function gr4Text(g) {
+  if (g.expired) return "n/a";
+  if (g.tiny) return "gap < $0.01";
+  return Number.isFinite(g.shown) ? g.shown.toFixed(1) + "%" : "—";
 }
 
 // Inputs that a single vanilla option can't have. They are still used, but flagged.
@@ -1226,6 +1239,7 @@ function warnings(s) {
   const market = s.mode === "market";
   // Market mode prices the option from these, so each one that is out names itself
   if (!(s.stock > 0)) w.push(`Stock price ${plain(s.stock, 4)}: must be above 0.`);
+  else if (!(s.stock + s.dS > 0)) w.push(`Stock move ${money(s.dS)} takes the stock from ${money(s.stock)} to ${money(s.stock + s.dS)}: it must stay above $0.`);
   if (!(s.vol > 0)) w.push(`Expected volatility ${plain(s.vol, 4)}%: must be above 0 for GR1.`);
   if (market) {
     if (!(s.strike > 0)) w.push(`Strike ${plain(s.strike, 4)}: must be above 0.`);
@@ -1248,6 +1262,8 @@ function warnedKeys(s) {
   if (s.gamma < 0) keys.add("gamma");
   if (s.vega < 0) keys.add("vega");
   if (s.dt < 0) keys.add("dt");
+  if (!(s.stock > 0)) keys.add("stock");
+  else if (!(s.stock + s.dS > 0)) keys.add("dS");
   if (s.mode === "market") {
     if (s.days > 0 && s.dt > s.days) keys.add("dt");
     for (const k of ["stock", "strike", "days", "iv"]) if (!(s[k] > 0)) keys.add(k);
@@ -1353,6 +1369,8 @@ function summaryText(s, r) {
     return `${who}. ${at}, so ${how(x.pl)} per contract. ` +
       `The Greeks' shortcut says ${signedMoney(r.plTotal)}; it drifts on big moves, close to expiration and past it.`;
   }
+  // Market mode never falls back to the estimate
+  if (s.mode === "market") return "No exact value: Black-Scholes can't price the option for these inputs.";
   const rough = s.dt > 5 ? " Over that many days theta itself changes, so read it as rough." : "";
   return `${who}: its price changes by about ${signedMoney(r.total, 4)} a share, so ${how(r.plTotal, "about ")} per contract. ` +
     "This is the shortcut estimate; it drifts on big moves, close to expiration and past it." + rough;
@@ -1386,7 +1404,7 @@ const verdictBadge = (el, verdict) => { el.textContent = verdict; el.className =
 function noVerdict(s, greeksMode) {
   if (s.mode !== "market") return greeksMode;
   if (s.iv > 0 && !(s.iv + s.dIV > 0)) return "No exact value: the IV after the change is 0 or less.";
-  if (!impossible(s) && s.premium >= 0 && !(s.stock + s.dS > 0)) return "No exact value: the stock price after the move is 0 or less.";
+  if (s.stock > 0 && !(s.stock + s.dS > 0)) return "No exact value: the stock price after the move is 0 or less.";
   return "No value for these inputs.";
 }
 
@@ -1395,6 +1413,8 @@ function fillGr3Gr4($, s) {
   const g3 = gr3(s), g4 = gr4(s);
   verdictBadge($("gr3-verdict"), g3.verdict);
   verdictBadge($("gr4-verdict"), g4.verdict);
+  if (g4.tiny) $("gr4-verdict").textContent = "PASS (gap < $0.01)";
+  if (g4.expired) $("gr4-verdict").textContent = "n/a";
   $("gr3-intro").textContent = s.side < 0
     ? "You sold the option: if IV rises 5 points, the option gets dearer and you lose about 5 × vega."
     : "You bought the option: if IV falls 5 points, the option gets cheaper and you lose about 5 × vega.";
@@ -1411,10 +1431,12 @@ function fillGr3Gr4($, s) {
   $("gr4-estimate").textContent = signedMoney(g4.estimate, 4);
   $("gr4-exact").textContent = Number.isFinite(g4.exact) ? signedMoney(g4.exact, 4) : "—";
   $("gr4-gap").textContent = money(g4.gap, 4);
-  $("gr4-ratio").textContent = Number.isFinite(g4.shown) ? (g4.shown === Infinity ? "—" : pct(g4.shown)) : "—";
+  $("gr4-ratio").textContent = gr4Text(g4);
   $("gr4-meaning").textContent = {
-    "—": noVerdict(s, "Needs Market mode: the exact reprice uses Black-Scholes."),
-    PASS: "For this what-if the Greeks' shortcut is within 5% of the exact price change (or under a cent a share).",
+    "—": g4.expired ? "Not checked at expiration: the option is worth its intrinsic value, so there is no shortcut to compare."
+      : noVerdict(s, "Needs Market mode: the exact reprice uses Black-Scholes."),
+    PASS: g4.tiny ? "For this what-if the gap is under a cent a share, too small to matter."
+      : "For this what-if the Greeks' shortcut is within 5% of the exact price change.",
     WARN: "For this what-if the Greeks' shortcut is 5% to 10% off the exact price change.",
     FAIL: "For this what-if the Greeks' shortcut is more than 10% off: read the exact reprice instead.",
   }[g4.verdict];
@@ -1690,7 +1712,7 @@ function render() {
   const g3 = gr3(state), g4 = gr4(state);
   $("chk-gr3").textContent = pct(g3.shown);
   badge($("chk-gr3-v"), g3.verdict);
-  $("chk-gr4").textContent = pct(g4.shown);
+  $("chk-gr4").textContent = g4.tiny ? "< 1¢" : gr4Text(g4); // the strip's boxes are narrow
   badge($("chk-gr4-v"), g4.verdict);
   fillGr3Gr4($, state);
   $("tab-gr3").textContent = g3.verdict;
@@ -1702,7 +1724,7 @@ function render() {
     ["GR1 Theta vs gamma", seller ? `break-even ${money(g.breakEven)} ÷ expected move ${money(g.move)} (volatility ${state.vol}%)` : `expected move ${money(g.move)} ÷ break-even ${money(g.breakEven)} (volatility ${state.vol}%)`, $("chk-gr1").textContent, g.verdict, "≥ 1.00x · ≥ 0.75x"],
     ["GR2 Delta after a move", seller ? `delta ${num(state.delta, 2)} → ${$("chk-gr2").textContent} after the stock ${g2.dir < 0 ? "drops" : "rises"} ${money(g2.move)}` : "a seller's check", $("chk-gr2").textContent, g2.verdict, "≤ 0.30 · ≤ 0.40"],
     ["GR3 5-point IV move", market ? `5 × vega ${money(g3.loss, 3)} ÷ premium ${money(state.premium, 3)}` : "needs Market mode", pct(g3.shown), g3.verdict, "≤ 50% · ≤ 100%"],
-    ["GR4 Estimate vs exact", market ? `Greeks ${signedMoney(g4.estimate, 4)} vs exact ${signedMoney(g4.exact, 4)} a share` : "needs Market mode", pct(g4.shown), g4.verdict, "≤ 5% · ≤ 10%"],
+    ["GR4 Estimate vs exact", market ? `Greeks ${signedMoney(g4.estimate, 4)} vs exact ${signedMoney(g4.exact, 4)} a share` : "needs Market mode", gr4Text(g4), g4.verdict, "≤ 5% · ≤ 10%"],
   ];
   const body = $("checks-rows");
   body.innerHTML = "";
@@ -1716,7 +1738,7 @@ function render() {
   }
   $("checks-note").textContent = g.carry ? caveat.textContent : "";
 
-  $("gr4-label").textContent = { PASS: "Shortcut holds", WARN: "Shortcut drifts", FAIL: "Use the exact price", "—": market ? "" : "Needs Market mode" }[g4.verdict];
+  $("gr4-label").textContent = { PASS: "Shortcut holds", WARN: "Shortcut drifts", FAIL: "Use the exact price", "—": g4.expired ? "At expiration" : market ? "" : "Needs Market mode" }[g4.verdict];
   select(selected);
   renderPayoff();
 
