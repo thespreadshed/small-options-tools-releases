@@ -2,41 +2,33 @@
 
 Free, small tools for options traders by [@TheSpreadShed](https://x.com/TheSpreadShed), built with Claude Code.
 
-Every tool answers one question, runs without accounts or servers, and uses only the numbers you type in from your broker. Educational tools, not financial advice.
+Every tool is one web page: nothing to install, no account, no server. It uses only the numbers you type in from your broker. Educational tools, not financial advice.
 
-## Downloads
+## Tools
 
-| # | Tool | Format | Latest | Download |
+| # | Tool | Open | Download | Latest |
 | --- | --- | --- | --- | --- |
-| 1 | Covered Call Evaluator & Log | Spreadsheet (Excel, Google Sheets, LibreOffice) | v1.2.2 | [tool01-covered-call-evaluator-log-v1.2.2.xlsx](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool01-v1.2.2/tool01-covered-call-evaluator-log-v1.2.2.xlsx) |
-| 2 | Greeks Cheatsheet | Browser app (one HTML file, prints as a one-page poster) | v1.3 | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/greeks-cheatsheet/) · [tool02-greeks-cheatsheet-v1.3.html](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool02-v1.3/tool02-greeks-cheatsheet-v1.3.html) |
+| 1 | Covered Call Evaluator & Log | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/covered-call/) | [HTML file](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool01-v2.0/tool01-covered-call-evaluator-log-v2.0.html) | v2.0 |
+| 2 | Greeks Cheatsheet | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/greeks-cheatsheet/) | [HTML file](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool02-v1.3/tool02-greeks-cheatsheet-v1.3.html) | v1.3 |
 
 The latest version of each tool is listed under [Latest release notes](#latest-release-notes) below. All files are also on the [Releases page](https://github.com/thespreadshed/small-options-tools-releases/releases).
 
-## Opening a spreadsheet
-
-- **Excel:** open the `.xlsx` file.
-- **Google Sheets:** in Google Drive, choose **New → File upload**, then open the file with Google Sheets.
-- **LibreOffice Calc:** open the `.xlsx` file.
-
-The spreadsheets use formulas only: no macros, no add-ons, no internet connection. Your trades stay in your own file.
-
-## Opening a browser app
+## Opening a tool
 
 - **Online:** click **Open in your browser**. The page runs entirely in your browser and sends nothing anywhere.
-- **Offline:** download the `.html` file and double-click it. It opens in any modern browser and needs no internet connection.
-- **Print:** print the page (Ctrl+P or Cmd+P). It fits on one Letter or A4 page (the Greeks Cheatsheet poster in landscape); save it as a PDF to keep a copy.
+- **Offline:** download the HTML file and double-click it. It opens in any current browser and needs no internet connection.
+- **Print:** print the page (Ctrl+P or Cmd+P); save it as a PDF to keep a copy. The Greeks Cheatsheet prints in landscape.
 
 ## Tool 1: Covered Call Evaluator & Log
 
-Checks a covered call before you sell it, then logs every leg and adds up your profit and loss.
+Checks a covered call before you sell it, then logs every leg and tells you when an open position needs a decision.
 
-- **Evaluator:** two verdicts, assignment risk (PASS / WARN / FAIL) and trade quality (GO / CAUTION / NO-GO), plus the expected move and Black-Scholes probabilities
-- **Trade Log:** one row per leg, with automatic position IDs, P/L and status
-- **Summary:** total, realized and open P/L, win rate and activity
-- **Positions:** one row per position with P/L, return on capital and days held
-- **Rules:** every threshold the checks use, plus the market holidays, all editable
-- **Example:** a filled-in log with two made-up trades
+- **Check a trade:** nine checks and two verdicts, assignment risk (PASS / WARN / FAIL) and trade quality (GO / CAUTION / NO-GO), plus the expected move and Black-Scholes probabilities
+- **Positions:** a plan for every open call, with the price to buy back at, the stock price at which rolling is worth considering, and a warning when the stock is close to the strike before expiration
+- **Trade log:** every leg, from the sale to the buy-back, roll, expiration or assignment
+- **Summary:** total, closed and open profit, win rate, fees and results by ticker
+- **Rules:** every limit the checks use, all editable
+- **Save and open:** the page keeps nothing by itself; your trade log is a file on your computer, and there is a CSV export for spreadsheets
 
 ## Tool 2: Greeks Cheatsheet
 
@@ -56,8 +48,8 @@ What each option Greek measures, and what it does to your option's price. Move a
 
 | Tool | Version | Released | Notes |
 | --- | --- | --- | --- |
+| 1 | v2.0 | 2027-01-01 | [Tool 1 v2.0](release-notes/tool01-v2.0.md) |
 | 2 | v1.3 | 2026-12-30 | [Tool 2 v1.3](release-notes/tool02-v1.3.md) |
-| 1 | v1.2.2 | 2026-12-03 | [Tool 1 v1.2.2](release-notes/tool01-v1.2.2.md) |
 
 ## License
 
