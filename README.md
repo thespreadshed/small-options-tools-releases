@@ -8,8 +8,9 @@ Every tool is one web page: nothing to install, no account, no server. It uses o
 
 | # | Tool | Open | Download | Latest |
 | --- | --- | --- | --- | --- |
-| 1 | Covered Call Evaluator & Log | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/covered-call/) | [HTML file](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool01-v2.0/tool01-covered-call-evaluator-log-v2.0.html) | v2.0 |
+| 1 | Covered Call Evaluator & Log | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/covered-call/) | [HTML file](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool01-v2.1/tool01-covered-call-evaluator-log-v2.1.html) | v2.1 |
 | 2 | Greeks Cheatsheet | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/greeks-cheatsheet/) | [HTML file](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool02-v1.3/tool02-greeks-cheatsheet-v1.3.html) | v1.3 |
+| 3 | Vertical Spread Checker & Log | [Open in your browser](https://thespreadshed.github.io/small-options-tools-releases/vertical-spread/) | [HTML file](https://github.com/thespreadshed/small-options-tools-releases/releases/download/tool03-v1.0/tool03-vertical-spread-checker-log-v1.0.html) | v1.0 |
 
 The latest version of each tool is listed under [Latest release notes](#latest-release-notes) below. All files are also on the [Releases page](https://github.com/thespreadshed/small-options-tools-releases/releases).
 
@@ -44,10 +45,23 @@ What each option Greek measures, and what it does to your option's price. Move a
 - **Your example:** your option in words, with every Greek in dollars per contract (poster view and printouts)
 - **One-page poster:** either view prints on a single landscape page (Letter or A4)
 
+## Tool 3: Vertical Spread Checker & Log
+
+Checks a spread of two options before you trade it, then logs it and tells you when it needs a decision.
+
+- **Check a trade:** bull put, bear call, bull call or bear put, with two verdicts, risk (PASS / WARN / FAIL) and trade quality (GO / CAUTION / NO-GO)
+- **The numbers:** maximum profit and loss, break-even, chance of a profit, and a chart of profit and loss at expiration
+- **Positions:** the price to take profit at, the price to cut the loss at, and a warning when the stock is close to the short strike before expiration
+- **Trade log and summary:** closed, expired, settled or rolled, with results by ticker
+- **Rules:** every limit the checks use, all editable
+- **Save and open:** the same kind of file as Tool 1; one file can hold covered calls and spreads
+
 ## Latest release notes
 
 | Tool | Version | Released | Notes |
 | --- | --- | --- | --- |
+| 3 | v1.0 | 2027-01-01 | [Tool 3 v1.0](release-notes/tool03-v1.0.md) |
+| 1 | v2.1 | 2027-01-01 | [Tool 1 v2.1](release-notes/tool01-v2.1.md) |
 | 1 | v2.0 | 2027-01-01 | [Tool 1 v2.0](release-notes/tool01-v2.0.md) |
 | 2 | v1.3 | 2026-12-30 | [Tool 2 v1.3](release-notes/tool02-v1.3.md) |
 
